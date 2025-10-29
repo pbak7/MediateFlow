@@ -1,0 +1,198 @@
+MediateFlow - Complete Folder Structure
+========================================
+
+mediateflow/
+│
+├── 📄 Configuration & Build Files
+│   ├── package.json              → Dependencies, scripts, project metadata
+│   ├── tsconfig.json             → TypeScript compiler settings
+│   ├── tsconfig.node.json        → TypeScript for Vite config
+│   ├── vite.config.ts            → Vite bundler + PWA plugin setup
+│   ├── .eslintrc.cjs             → ESLint code quality rules
+│   └── .gitignore                → Files to exclude from Git
+│
+├── 📚 Documentation
+│   ├── README.md                 → Full project specification & vision
+│   ├── QUICKSTART.md             → 3-step getting started guide
+│   ├── SETUP.md                  → Detailed installation & dev setup
+│   ├── NEXT-STEPS.md             → What to build next (roadmap)
+│   ├── PROJECT-SUMMARY.md        → Complete overview of what's built
+│   └── FOLDER-STRUCTURE.txt      → This file!
+│
+├── 🌐 Public Assets (served as-is)
+│   └── public/
+│       ├── vite.svg              → Placeholder app icon
+│       └── robots.txt            → SEO configuration
+│
+├── 💻 Source Code
+│   └── src/
+│       │
+│       ├── 🎯 Entry Points
+│       │   ├── main.tsx          → React app bootstrap
+│       │   ├── App.tsx           → Router & auth flow orchestration
+│       │   └── index.css         → Global CSS variables & styles
+│       │
+│       ├── 🧠 Domain Layer (Business Logic - Pure TypeScript)
+│       │   └── domain/
+│       │       ├── types.ts      → Core TypeScript interfaces
+│       │       │                   (User, Case, Meeting, Task, Audit, etc.)
+│       │       │
+│       │       ├── task.ts       → Task state machine & validation
+│       │       │                   (updateTaskStatus, createTask, 
+│       │       │                    calculateEffort, groupByAssignee)
+│       │       │
+│       │       ├── timeline.ts   → UK divorce journey stages
+│       │       │                   (6 stages, progress calculation,
+│       │       │                    next/previous stage logic)
+│       │       │
+│       │       └── audit.ts      → Audit trail utilities
+│       │                           (createAuditEntry, formatEntry,
+│       │                            getAuditTrail)
+│       │
+│       ├── 🔧 Services Layer (Infrastructure)
+│       │   └── services/
+│       │       │
+│       │       ├── storage/      → IndexedDB persistence
+│       │       │   ├── db.ts     → Database setup & schema
+│       │       │   │               (5 stores: users, cases, meetings,
+│       │       │   │                tasks, audit + preferences)
+│       │       │   │
+│       │       │   └── storage.service.ts
+│       │       │                 → CRUD operations for all entities
+│       │       │                   (userStorage, caseStorage, etc.)
+│       │       │
+│       │       └── auth/         → Authentication
+│       │           └── auth.service.ts
+│       │                         → Mock login for MVP
+│       │                           (getCurrentUser, mockLogin,
+│       │                            logout, role checks)
+│       │
+│       ├── 📱 Screens (Main Pages)
+│       │   └── screens/
+│       │       ├── LoginScreen.tsx
+│       │       │                 → Mock login with name/email/role
+│       │       │
+│       │       ├── MediatorHome.tsx
+│       │       │                 → Dashboard showing all cases
+│       │       │                   (+ Create New Case button)
+│       │       │
+│       │       ├── CaseOverview.tsx
+│       │       │                 → Single case details with:
+│       │       │                   - Timeline progress
+│       │       │                   - Effort distribution chart
+│       │       │                   - Task list (both parties)
+│       │       │                   - New Meeting & Export buttons
+│       │       │
+│       │       ├── MeetingComposer.tsx
+│       │       │                 → Record meeting summary
+│       │       │                   + Add/assign tasks
+│       │       │                   + AI Suggest Tasks button
+│       │       │
+│       │       └── ClientPortal.tsx
+│       │                         → Client view with:
+│       │                           - Timeline progress
+│       │                           - Their assigned tasks
+│       │                           - Overdue alerts
+│       │                           - Accept/clarify/complete actions
+│       │
+│       └── 🧩 Components (Reusable UI)
+│           └── components/
+│               ├── Layout.tsx    → App shell (header, footer, nav)
+│               │                   - Shows user info
+│               │                   - Log out button
+│               │                   - Role-based title
+│               │
+│               ├── TaskCard.tsx  → Individual task display
+│               │                   - Title, description, due date
+│               │                   - Effort level, status badge
+│               │                   - Action buttons (if interactive)
+│               │                   - Overdue highlighting
+│               │
+│               ├── TaskList.tsx  → Grouped task display
+│               │                   - Party A tasks
+│               │                   - Party B tasks
+│               │                   - Sorted by status & due date
+│               │
+│               ├── Timeline.tsx  → Divorce journey visualization
+│               │                   - 6 UK divorce stages
+│               │                   - Progress bar
+│               │                   - Current stage indicator
+│               │                   - Stage descriptions
+│               │
+│               └── EffortChart.tsx
+│                                 → Effort distribution visual
+│                                   - Party A vs Party B totals
+│                                   - Percentage bar chart
+│                                   - Balance indicator
+│
+├── 🛠️ IDE Configuration
+│   └── .vscode/
+│       ├── extensions.json       → Recommended VS Code extensions
+│       └── settings.json         → Auto-format & linting settings
+│
+└── 📦 Generated (not in repo - created by npm install / npm build)
+    ├── node_modules/             → Installed dependencies (~150MB)
+    └── dist/                     → Production build output
+
+
+KEY PATTERNS
+============
+
+1. Domain Layer is Pure TypeScript
+   → No React dependencies
+   → Reusable across platforms
+   → Easy to unit test
+
+2. Services Layer Handles I/O
+   → Database operations
+   → Authentication
+   → Future: API calls
+
+3. UI Layer is Thin
+   → Components receive data via props
+   → Call domain functions for logic
+   → Call services for persistence
+
+4. Type Safety Everywhere
+   → Strict TypeScript mode
+   → No 'any' types
+   → Compile-time guarantees
+
+5. Offline-First Architecture
+   → IndexedDB for all data
+   → Service Worker caching
+   → PWA manifest for install
+
+
+FILE COUNTS
+===========
+
+Configuration:     6 files
+Documentation:     6 files
+Domain Models:     4 files
+Services:          3 files
+Screens:           5 files
+Components:        5 files
+Styles:            1 file
+Entry Points:      2 files
+Public Assets:     2 files
+IDE Config:        2 files
+─────────────────────────
+TOTAL:            36 files
+
+
+NEXT STEPS
+==========
+
+Start implementing features in this order:
+
+1. screens/MediatorHome.tsx      → Case creation form
+2. screens/MeetingComposer.tsx   → Meeting + task creation
+3. screens/CaseOverview.tsx      → Task display & filters
+4. screens/ClientPortal.tsx      → Task actions (accept/clarify/complete)
+5. Export functionality          → PDF generation
+6. PWA polish                    → Offline page, install prompt
+
+See NEXT-STEPS.md for detailed implementation guide.
+
+
